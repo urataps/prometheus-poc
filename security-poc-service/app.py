@@ -8,7 +8,7 @@ from prometheus_client import Counter, Gauge, Histogram, generate_latest
 
 app = Flask(__name__)
 
-ALERT_TOGGLE_SECONDS = int(os.getenv("ALERT_TOGGLE_SECONDS", "30"))
+ALERT_TOGGLE_SECONDS = int(os.getenv("ALERT_TOGGLE_SECONDS", "5"))
 ALERT_SPIKES = int(os.getenv("ALERT_SPIKES", "5"))
 
 SECURITY_ALERT_TOTAL = Counter(
