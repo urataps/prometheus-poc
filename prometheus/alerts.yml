@@ -1,0 +1,23 @@
+groups:
+  - name: security_alerts
+    rules:
+      - alert: SecurityAlertTriggered
+        expr: security_alert_active == 1
+        for: 10s
+        labels:
+          severity: critical
+          category: security
+        annotations:
+          summary: "Security alert triggered by PoC service"
+          description: "The PoC service reports an active security alert."
+      - alert: SecurityAlertSpike
+        expr: increase(security_alert_total[1m]) >= 3
+        for: 10s
+        labels:
+          severity: warning
+          category: security
+        annotations:
+          summary: "Spike in security alert events"
+          description: "The PoC service emitted multiple security alert events in 1 minute."
+
+

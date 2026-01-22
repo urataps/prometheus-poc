@@ -1,0 +1,9 @@
+route:
+  receiver: "security-receiver"
+
+receivers:
+  - name: "security-receiver"
+    webhook_configs:
+      - url: "http://security-poc-service:8000/alerts"
+
+
