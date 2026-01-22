@@ -1,6 +1,26 @@
 groups:
   - name: security_alerts
     rules:
+      - alert: SecurityAlertAuthFailure
+        expr: increase(security_alert_type_total{type="auth_failure"}[1m]) >= 3
+        for: 10s
+        labels:
+          severity: warning
+          category: security
+          alert_type: auth_failure
+        annotations:
+          summary: "Auth failure alert spike"
+          description: "Multiple auth failure security events detected."
+      - alert: SecurityAlertPortScan
+        expr: increase(security_alert_type_total{type="port_scan"}[1m]) >= 2
+        for: 10s
+        labels:
+          severity: warning
+          category: security
+          alert_type: port_scan
+        annotations:
+          summary: "Port scan alert spike"
+          description: "Multiple port scan security events detected."
       - alert: SecurityAlertTriggered
         expr: security_alert_active == 1
         for: 10s
